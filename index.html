@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CC14 Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .nav-link {
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover {
+            transform: translateX(4px);
+        }
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 right-4 z-50 p-2 rounded-md text-gray-600 hover:bg-gray-200 focus:outline-none">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+      <!-- Sidebar -->
+      <nav id="navbar" class="bg-white shadow-lg md:shadow-none w-full md:w-64 lg:w-80 h-16 md:h-screen fixed md:sticky top-0 overflow-y-auto transition-transform duration-300 transform -translate-y-full md:translate-y-0" style="z-index: 40;">
+        <div class="p-4 border-b border-gray-200">
+          <header class="text-xl font-bold text-primary-600">CC14 Documentation</header>
+        </div>
+        <ul class="p-4 space-y-2">
+          <li><a class="nav-link block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors duration-200" href="#Introduction">Introduction</a></li>
+          <li><a class="nav-link block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors duration-200" href="#What_you_should_already_know">What you should know</a></li>
+          <li><a class="nav-link block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors duration-200" href="#Server_Client_Development">Client/Server Development</a></li>
+          <li><a class="nav-link block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors duration-200" href="#Client_Side_Dev">Client-Side Dev</a></li>
+          <li><a class="nav-link block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors duration-200" href="#Server_Side_Development">Server-Side Dev</a></li>
+          <li><a class="nav-link block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors duration-200" href="#HTML_Intro">HTML Introduction</a></li>
+          <li><a class="nav-link block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors duration-200" href="#CSS_Intro">CSS Introduction</a></li>
+          <li><a class="nav-link block px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-md transition-colors duration-200" href="#HTML_Formatting">HTML Formatting</a></li>
+        </ul>
+      </nav>
+
+      <!-- Main content -->
+      <main id="main-doc" class="flex-1 pt-20 md:pt-8 px-6 md:px-12 lg:px-24 pb-12 max-w-5xl mx-auto w-full">
+        <section id="Introduction" class="mb-12 pt-8">
+          <header class="text-3xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">Introduction</header>
+          <article class="prose max-w-none">
+            <p class="text-gray-700 leading-relaxed">
+              Web Application development involves building content in a logical and progressive manner, covering key concepts and skills for creating modern web applications.
+            </p>
+            <p class="text-gray-700 leading-relaxed mt-4">
+              This documentation assumes basic knowledge of HTML, CSS, and JavaScript.
+            </p>
+          </article>
+        </section>
+        <section id="What_you_should_already_know" class="mb-12">
+          <header class="text-3xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">What You Should Already Know</header>
+          <article class="prose max-w-none">
+            <p class="text-gray-700 mb-4">This documentation assumes you have the following basic background:</p>
+            <ul class="list-disc pl-6 space-y-2 text-gray-700">
+              <li class="pl-2">A general understanding of the Internet and the World Wide Web (WWW).</li>
+              <li class="pl-2">Some programming experience. If you're new to programming, try one of the many tutorials available online.</li>
+            </ul>
+          </article>
+        </section>
+        <section id="Server_Client_Development" class="mb-12">
+          <header class="text-3xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">Client-Side and Server-Side Development</header>
+          <article class="prose max-w-none">
+            <p class="text-gray-700 leading-relaxed">
+              Client-side and server-side development are two distinct aspects of web development that involve different technologies, responsibilities, and functionalities.
+            </p>
+          </article>
+        <section id="Client_Side_Dev" class="mb-12 bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+          <article>
+            <header class="text-2xl font-semibold text-primary-700 mb-4 flex items-center">
+              <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              Client-Side Development
+            </header>
+            <p class="text-gray-700 mb-6">
+              This refers to the activities that take place in the user's device (in most cases, a web browser) and involve the user interface and user experience.
+            </p>
+            
+            <div class="space-y-6">
+              <div>
+                <h4 class="text-lg font-medium text-gray-900 mb-2 flex items-center">
+                  <svg class="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                  </svg>
+                  Technologies used:
+                </h4>
+                <p class="text-gray-700 ml-7">
+                  HTML (HyperText Markup Language), CSS (Cascading Style Sheets), JavaScript, and front-end frameworks like React, Angular, and Vue.js
+                </p>
+              </div>
+              
+              <div>
+                <h4 class="text-lg font-medium text-gray-900 mb-2 flex items-center">
+                  <svg class="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                  </svg>
+                  Responsibilities:
+                </h4>
+                <ul class="list-disc pl-7 space-y-1 text-gray-700">
+                  <li>Creating the actual elements on a webpage using HTML and styling them with CSS</li>
+                  <li>Implementing interactive and dynamic features using JavaScript</li>
+                  <li>Managing the presentation layer and user interactions</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4 class="text-lg font-medium text-gray-900 mb-2 flex items-center">
+                  <svg class="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                  Advantages:
+                </h4>
+                <ul class="list-disc pl-7 space-y-1 text-gray-700">
+                  <li>Faster loading of webpages</li>
+                  <li>Reduces server load by performing operations on the client side</li>
+                  <li>Better user experience with dynamic and interactive elements</li>
+                </ul>
+              </div>
+            </div>
+        </article>
+      </section>
+        <section id="Server_Side_Development" class="mb-12 bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+          <article>
+            <header class="text-2xl font-semibold text-primary-700 mb-4 flex items-center">
+              <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+              </svg>
+              Server-Side Development
+            </header>
+            <p class="text-gray-700 mb-6">
+              Server-side development involves activities that occur on the web server, managing and processing data, handling requests, and performing various server-related operations.
+            </p>
+            
+            <div class="space-y-6">
+              <div>
+                <h4 class="text-lg font-medium text-gray-900 mb-2 flex items-center">
+                  <svg class="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                  </svg>
+                  Technologies Used:
+                </h4>
+                <p class="text-gray-700 ml-7">
+                  Server-side languages such as PHP, Python (Django), Ruby (Ruby on Rails), Java (Spring), and JavaScript (Node.js)
+                </p>
+              </div>
+              
+              <div>
+                <h4 class="text-lg font-medium text-gray-900 mb-2 flex items-center">
+                  <svg class="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                  </svg>
+                  Responsibilities:
+                </h4>
+                <ul class="list-disc pl-7 space-y-1 text-gray-700">
+                  <li>Handling data storage and retrieval from databases</li>
+                  <li>Executing business logic and application functionality</li>
+                  <li>Managing user authentication and authorization</li>
+                  <li>Generating dynamic content to be sent to the client</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4 class="text-lg font-medium text-gray-900 mb-2 flex items-center">
+                  <svg class="w-5 h-5 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                  Advantages:
+                </h4>
+                <ul class="list-disc pl-7 space-y-1 text-gray-700">
+                  <li>Enhanced security as sensitive operations are performed on the server</li>
+                  <li>Centralized control over data and business logic</li>
+                  <li>Better scalability for handling a large number of users</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section id="HTML_Intro" class="mb-12">
+          <header class="text-3xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">HTML Introduction</header>
+          <article class="prose max-w-none">
+            <p class="text-gray-700 mb-4">
+              HTML (HyperText Markup Language) is the standard markup language used to create and structure the content of webpages.
+            </p>
+            <p class="text-gray-700 mb-4">
+              HTML5 is the latest version of HTML and introduces new features and improvements over its previous iterations, including new semantic elements, form controls, and multimedia support.
+            </p>
+            <p class="text-gray-700 mb-6">
+              It provides tags and attributes that define the various elements of a webpage, allowing developers to structure content in a meaningful way.
+            </p>
+            
+            <h4 class="text-xl font-semibold text-gray-800 mb-3">Example HTML Document:</h4>
+            <div class="bg-gray-800 rounded-lg overflow-hidden shadow-lg mb-6">
+              <div class="px-4 py-2 bg-gray-700 text-gray-300 text-sm font-mono flex items-center">
+                <div class="flex space-x-2 mr-4">
+                  <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <span>index.html</span>
+              </div>
+              <pre class="p-4 text-gray-100 overflow-x-auto"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First Webpage&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;section id="home"&gt;
+            &lt;h2&gt;Home&lt;/h2&gt;
+            &lt;p&gt;This is the main content of the page.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2023 My Website. All rights reserved.&lt;/p&gt;
+    &lt;/footer&gt;
+    
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+          </article>
+        </section>
+        <section id="CSS_Intro" class="mb-12">
+          <header class="text-3xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">CSS Introduction</header>
+          <article class="prose max-w-none">
+            <p class="text-gray-700 mb-4">
+              CSS (Cascading Style Sheets) is a stylesheet language used to describe the presentation of a document written in HTML. It controls how elements are displayed on screen, on paper, or in other media.
+            </p>
+            <p class="text-gray-700 mb-6">
+              CSS allows you to control the colors, fonts, spacing, layout, and many other aspects of how your web pages look and feel.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+              <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                <h4 class="text-xl font-semibold text-gray-800 mb-4">External CSS</h4>
+                <p class="text-gray-600 mb-4">The most common way to add CSS is to keep the styles in external .css files:</p>
+                <div class="bg-gray-800 rounded-lg overflow-hidden">
+                  <div class="px-4 py-2 bg-gray-700 text-gray-300 text-sm font-mono">styles.css</div>
+                  <pre class="p-4 text-gray-100 text-sm"><code class="language-css">/* Change the background color of the body */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Style the header */
+header {
+  background-color: #0ea5e9;
+  color: white;
+  padding: 1rem 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Style navigation */
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+nav a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}</code></pre>
+                </div>
+              </div>
+              
+              <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                <h4 class="text-xl font-semibold text-gray-800 mb-4">Internal & Inline CSS</h4>
+                <p class="text-gray-600 mb-4">CSS can also be added directly in the HTML document or inline with elements:</p>
+                <div class="bg-gray-800 rounded-lg overflow-hidden">
+                  <div class="px-4 py-2 bg-gray-700 text-gray-300 text-sm font-mono">index.html</div>
+                  <pre class="p-4 text-gray-100 text-sm"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    /* Internal CSS */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1 style="color: #0ea5e9;"&gt;Welcome&lt;/h1&gt;
+    &lt;p style="font-size: 1.1rem;"&gt;This is an example of inline CSS.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6 rounded">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h2a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-blue-800">Best Practice</h3>
+                  <div class="mt-2 text-sm text-blue-700">
+                    <p>For better maintainability and performance, it's recommended to use external CSS files for most styling needs. This keeps your HTML clean and allows for better caching by browsers.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section id="HTML_Formatting" class="mb-12">
+          <header class="text-3xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">HTML Text Formatting</header>
+          <article class="prose max-w-none">
+            <p class="text-gray-700 mb-6">
+              HTML provides several elements for defining text with special meaning. These elements are used to format text in different ways to make it more meaningful or visually distinct.
+            </p>
+            
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+              <div class="grid md:grid-cols-2 gap-0 divide-x divide-gray-200">
+                <div class="p-6">
+                  <h4 class="text-lg font-medium text-gray-900 mb-4">HTML Code</h4>
+                  <pre class="bg-gray-800 rounded p-4 text-gray-100 text-sm overflow-x-auto"><code class="language-html">&lt;p&gt;This is &lt;b&gt;bold text&lt;/b&gt; using &lt;b&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;strong&gt;important text&lt;/strong&gt; using &lt;strong&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;i&gt;italic text&lt;/i&gt; using &lt;i&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;em&gt;emphasized text&lt;/em&gt; using &lt;em&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;mark&gt;highlighted text&lt;/mark&gt; using &lt;mark&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;small&gt;smaller text&lt;/small&gt; using &lt;small&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;del&gt;deleted text&lt;/del&gt; using &lt;del&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;ins&gt;inserted text&lt;/ins&gt; using &lt;ins&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;sub&gt;subscript&lt;/sub&gt; text using &lt;sub&gt; tag.&lt;/p&gt;
+&lt;p&gt;This is &lt;sup&gt;superscript&lt;/sup&gt; text using &lt;sup&gt; tag.&lt;/p&gt;
+&lt;p&gt;The &lt;abbr title="World Health Organization"&gt;WHO&lt;/abbr&gt; was founded in 1948.&lt;/p&gt;
+&lt;p&gt;Here's a quote from WWF's website:&lt;/p&gt;
+&lt;blockquote cite="http://www.worldwildlife.org/who/index.html"&gt;
+For 50 years, WWF has been protecting the future of nature.
+&lt;/blockquote&gt;</code></pre>
+                </div>
+                <div class="p-6 bg-gray-50">
+                  <h4 class="text-lg font-medium text-gray-900 mb-4">Result</h4>
+                  <div class="space-y-4 text-gray-800">
+                    <p>This is <b>bold text</b> using &lt;b&gt; tag.</p>
+                    <p>This is <strong>important text</strong> using &lt;strong&gt; tag.</p>
+                    <p>This is <i>italic text</i> using &lt;i&gt; tag.</p>
+                    <p>This is <em>emphasized text</em> using &lt;em&gt; tag.</p>
+                    <p>This is <mark>highlighted text</mark> using &lt;mark&gt; tag.</p>
+                    <p>This is <small>smaller text</small> using &lt;small&gt; tag.</p>
+                    <p>This is <del>deleted text</del> using &lt;del&gt; tag.</p>
+                    <p>This is <ins>inserted text</ins> using &lt;ins&gt; tag.</p>
+                    <p>This is <sub>subscript</sub> text using &lt;sub&gt; tag.</p>
+                    <p>This is <sup>superscript</sup> text using &lt;sup&gt; tag.</p>
+                    <p>The <abbr title="World Health Organization">WHO</abbr> was founded in 1948.</p>
+                    <p>Here's a quote from WWF's website:</p>
+                    <blockquote class="border-l-4 border-gray-300 pl-4 italic text-gray-600">
+                      For 50 years, WWF has been protecting the future of nature.
+                    </blockquote>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-8 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-yellow-800">Semantic vs. Presentational Elements</h3>
+                  <div class="mt-2 text-sm text-yellow-700">
+                    <p>While tags like &lt;b&gt; and &lt;i&gt; are presentational, it's better to use semantic elements like &lt;strong&gt; and &lt;em&gt; when the text has special meaning, not just for styling. This improves accessibility and SEO.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const navMenu = document.getElementById('navbar');
+      
+      mobileMenuButton.addEventListener('click', () => {
+        const isHidden = navMenu.classList.contains('-translate-y-full');
+        if (isHidden) {
+          navMenu.classList.remove('-translate-y-full');
+          navMenu.classList.add('translate-y-0', 'shadow-xl');
+        } else {
+          navMenu.classList.add('-translate-y-full');
+          navMenu.classList.remove('translate-y-0', 'shadow-xl');
+        }
+      });
+      
+      // Close mobile menu when a nav link is clicked
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 768) {
+            navMenu.classList.add('-translate-y-full');
+            navMenu.classList.remove('translate-y-0', 'shadow-xl');
+          }
+        });
+      });
+      
+      // Highlight active section in navigation
+      const sections = document.querySelectorAll('section[id]');
+      
+      window.addEventListener('scroll', () => {
+        let current = '';
+        
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          const sectionHeight = section.offsetHeight;
+          
+          if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('bg-primary-50', 'text-primary-700', 'font-medium');
+          if (link.getAttribute('href').slice(1) === current) {
+            link.classList.add('bg-primary-50', 'text-primary-700', 'font-medium');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
